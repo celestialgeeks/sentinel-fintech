@@ -29,6 +29,11 @@ export function getSupabase(): SupabaseClient | null {
     client = SUPABASE_URL && SUPABASE_ANON_KEY
       ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
           auth: {
+            // PKCE keeps the OAuth code verifier and exchanger in the browser
+            // that started the flow. Without this, Supabase can return an implicit
+            // redirect containing no `code`, while the callback page correctly
+            // expects PKCE code exchange.
+            flowType: "pkce",
             // The portal keeps its own copy of the session in cookies (see
             // `lib/session.ts`) so server components can read it; letting
             // supabase-js also run its auto-refresh loop would race that copy
