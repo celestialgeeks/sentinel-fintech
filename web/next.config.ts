@@ -2,11 +2,11 @@ import type { NextConfig } from "next";
 import path from "node:path";
 
 const nextConfig: NextConfig = {
-  // The repo root sits above this app and contains an unrelated package-lock.json
-  // in the user's home directory; pinning the root keeps Turbopack's module
-  // resolution and caching inside web/.
+  // This app is an npm workspace, so dependencies are hoisted to the repository
+  // root. Anchoring Turbopack there lets it resolve Next.js and installed modules
+  // consistently in local and Vercel builds.
   turbopack: {
-    root: path.resolve(__dirname),
+    root: path.resolve(__dirname, ".."),
   },
   // Dev-mode only. Next refuses to serve its own JS chunks to a host it does not
   // recognise, which silently leaves the page prerendered but not hydrated — a
