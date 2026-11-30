@@ -72,14 +72,15 @@ export function NavNoir() {
           ))}
         </div>
 
-        {/* Right actions. */}
+        {/* Right actions. "Log in" is the only door to the merchant desk, so it
+            points at the real route — `#login` was an anchor to nothing. */}
         <div className="hidden items-center gap-5 lg:flex">
-          <a
-            href="#login"
+          <Link
+            href="/login"
             className="text-[11px] font-medium uppercase tracking-[0.22em] text-ink-300 transition-colors hover:text-ink-50"
           >
             Log in
-          </a>
+          </Link>
           <a
             href="#connect"
             className="rounded-full bg-white px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-black transition-transform duration-300 ease-[var(--ease-noir)] hover:scale-[1.03] hover:bg-gold-hover"
@@ -117,6 +118,20 @@ export function NavNoir() {
             {link.label}
           </a>
         ))}
+        <Link
+          href="/login"
+          onClick={() => setOpen(false)}
+          className="border-b border-line py-3 text-sm font-medium uppercase tracking-[0.2em] text-ink-300"
+        >
+          Log in
+        </Link>
+        <Link
+          href="/signup"
+          onClick={() => setOpen(false)}
+          className="border-b border-line py-3 text-sm font-medium uppercase tracking-[0.2em] text-ink-300"
+        >
+          Open a desk
+        </Link>
         <a
           href="#connect"
           onClick={() => setOpen(false)}

@@ -10,8 +10,11 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# Anchored on purpose. An unanchored `lib/` also matched web/lib/, which is
+# Next.js application source (api client, session plumbing, typed responses)
+# and was silently untracked — a fresh clone could not build the frontend.
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -49,6 +52,8 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+# hand-edited backups of the above carry the same secrets
+.env.bak*
 .secrets/
 
 # ─── Logs ──────────────────────────────────────────────────
